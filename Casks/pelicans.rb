@@ -4,8 +4,8 @@
 # The release workflow (.github/workflows/release.yml) sets version and sha256 on
 # every release; don't edit them by hand.
 cask "pelicans" do
-  version "0.9.1"
-  sha256 "ca5dcc2396b54b339a88c6bdd627dd7775b3e380fc3219ee53381f12a8a3def6"
+  version "0.9.3"
+  sha256 "02d001771f95ee53896cd52b17e40f928bb393a45c1e967f4e9fa10317b44632"
 
   url "https://github.com/yinerx/Pelicans-releases/releases/download/v#{version}/Pelicans.zip"
   name "Pelicans"

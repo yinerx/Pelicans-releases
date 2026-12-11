@@ -1,0 +1,104 @@
+name: Publish GitHub Release
+
+# Pelicans CI (private source repo yinerx/Pelicans) pushes, with the deploy key:
+#   builds/Pelicans.zip, builds/Pelicans-dSYM.zip, builds/version.json, builds/notes.md,
+#   latest.json, and a tag v<version>.
+# This turns that tag into a GitHub Release with those files as assets, so
+# https://github.com/yinerx/Pelicans-releases/releases/latest/download/latest.json always serves the newest feed,
+# and then points the Homebrew cask (Casks/pelicans.rb) at that release.
+# builds/notes.md is the release body prepared by the source workflow; it must keep the
+# hidden "<!-- versionCode: N -->" line, which the app's API fallback reads.
+# Re-publishing an existing tag (workflow_dispatch) replaces its assets and notes.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)publish"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Check the pushed files
+        id: check
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          for f in latest.json builds/Pelicans.zip builds/Pelicans-dSYM.zip builds/version.json builds/notes.md; do
+            test -f "$f" || { echo "::error::$f is missing at $TAG"; exit 1; }
+          done
+          CODE=$(jq -r .versionCode latest.json)
+          VERSION=$(jq -r .versionName latest.json)
+          URL=$(jq -r .downloadUrl latest.json)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::latest.json versionName $VERSION"; exit 1; }
+          [[ "$CODE" =~ ^[0-9]+$ ]] || { echo "::error::latest.json versionCode $CODE"; exit 1; }
+          [ "$TAG" = "v$VERSION" ] || { echo "::error::tag $TAG does not match versionName $VERSION"; exit 1; }
+          [ "$URL" = "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Pelicans.zip" ] \
+            || { echo "::error::downloadUrl $URL does not point at this release's Pelicans.zip"; exit 1; }
+          [ "$(jq -r .build builds/version.json)" = "$CODE" ] \
+            || { echo "::error::builds/version.json build differs from latest.json versionCode"; exit 1; }
+          grep -q "versionCode: $CODE" builds/notes.md \
+            || { echo "::error::builds/notes.md lacks versionCode: $CODE for the app's API fallback"; exit 1; }
+          {
+            echo "version=$VERSION"
+            echo "code=$CODE"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          cp builds/Pelicans.zip builds/Pelicans-dSYM.zip builds/version.json latest.json .
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Pelicans.zip Pelicans-dSYM.zip latest.json version.json --clobber
+            gh release edit "$TAG" --title "Pelicans $VERSION" --notes-file builds/notes.md --latest
+          else
+            gh release create "$TAG" Pelicans.zip Pelicans-dSYM.zip latest.json version.json \
+              --verify-tag \
+              --title "Pelicans $VERSION" \
+              --notes-file builds/notes.md \
+              --latest
+          fi
+
+      # Points Casks/pelicans.rb at this release. Casks/ changes don't trigger this workflow
+      # (it only runs on tag pushes), so the commit back to main starts nothing.
+      - name: Update the Homebrew cask
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          FILE=Casks/pelicans.rb
+          SHA256="$(sha256sum builds/Pelicans.zip | cut -d' ' -f1)"
+          git fetch -q --depth 1 origin main
+          git checkout -q -B main origin/main
+          sed -E \
+            -e "s/^  version \"[^\"]*\"$/  version \"$VERSION\"/" \
+            -e "s/^  sha256 (:no_check|\"[0-9a-f]*\")$/  sha256 \"$SHA256\"/" \
+            "$FILE" > cask-new.rb
+          grep -qx "  version \"$VERSION\"" cask-new.rb && grep -qx "  sha256 \"$SHA256\"" cask-new.rb \
+            || { echo "::error::Could not set version and sha256 in $FILE"; exit 1; }
+          if cmp -s "$FILE" cask-new.rb; then
+            echo "$FILE already points at $VERSION"
+            exit 0
+          fi
+          mv cask-new.rb "$FILE"
+          git -c user.name="Pelicans Releases" -c user.email="releases@pelicans.invalid" commit -q -m "Homebrew cask: Pelicans $VERSION" "$FILE"
+          git push -q origin HEAD:main

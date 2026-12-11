@@ -66,12 +66,17 @@ jobs:
           VERSION: ${{ steps.check.outputs.version }}
         run: |
           set -euo pipefail
-          cp builds/Pelicans.zip builds/Pelicans-dSYM.zip builds/version.json latest.json .
+          # latest.json already sits at the repo root, so stage the assets in their own
+          # directory instead of copying them onto themselves. The asset names are the
+          # basenames: Pelicans.zip, Pelicans-dSYM.zip, version.json, latest.json.
+          rm -rf release-assets
+          mkdir -p release-assets
+          cp builds/Pelicans.zip builds/Pelicans-dSYM.zip builds/version.json latest.json release-assets/
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" Pelicans.zip Pelicans-dSYM.zip latest.json version.json --clobber
+            gh release upload "$TAG" release-assets/Pelicans.zip release-assets/Pelicans-dSYM.zip release-assets/latest.json release-assets/version.json --clobber
             gh release edit "$TAG" --title "Pelicans $VERSION" --notes-file builds/notes.md --latest
           else
-            gh release create "$TAG" Pelicans.zip Pelicans-dSYM.zip latest.json version.json \
+            gh release create "$TAG" release-assets/Pelicans.zip release-assets/Pelicans-dSYM.zip release-assets/latest.json release-assets/version.json \
               --verify-tag \
               --title "Pelicans $VERSION" \
               --notes-file builds/notes.md \

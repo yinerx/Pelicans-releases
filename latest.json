@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "0.9.3",
-  "changelog": "- Refine the panel, toolbar, and menu swallow (#6)",
-  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.3/Pelicans.zip"
+  "versionCode": 14,
+  "versionName": "0.9.4",
+  "changelog": "- Keep the menu bar responsive when Core Audio is slow\n- Open the panel faster with many visible icons\n- Use less CPU while the pointer moves\n- Redesign the belly panel, swallow animation, and permission flow\n- Track dragged icons with the pelican, turn around, and sync menu bar order",
+  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.4/Pelicans.zip"
 }

@@ -1,6 +1,6 @@
 {
-  "versionCode": 14,
-  "versionName": "0.9.4",
-  "changelog": "- Keep the menu bar responsive when Core Audio is slow\n- Open the panel faster with many visible icons\n- Use less CPU while the pointer moves\n- Redesign the belly panel, swallow animation, and permission flow\n- Track dragged icons with the pelican, turn around, and sync menu bar order",
-  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.4/Pelicans.zip"
+  "versionCode": 40,
+  "versionName": "0.9.5",
+  "changelog": "- Open hidden icons without Screen Recording\n- Hide swallowed icons without waiting for a menu bar scan\n- Keep the panel responsive while Core Audio is slow\n- Use less CPU while dragging an icon to the pelican\n- Rebuild the panel faster with many hidden apps that aren't running\n- Keep dragging an icon when it comes back near where it started\n- Stop watching menu bar reordering when Accessibility is turned off\n- Order the menu bar window by where icons are now\n- Never hide a known app again when the list of seen apps is full\n- Hide new apps even when their icon check runs late\n- Load cached menu bar glyphs without delaying launch\n- Release late answers to timed-out hiding requests more reliably\n- Open update downloads only from GitHub\n- Check for updates once at a time\n- Keep Pelicans responsive while uninstalling\n- Follow the dragged icon with the pelican's head more smoothly\n- Stop redrawing a restored icon once it has landed\n- Use less CPU while Notification Center is open from the clock\n- Keep a hidden icon drawn while its menu stays open\n- Explain why icons of scripts and command-line tools can disappear\n- Split the swallow animation curves into phases\n- Move the belly drag's drop zones into tested code\n- Split the menu bar window's drawing into smaller views\n- Format four lines for swift-format\n- Break the Runner typealias after the equals sign for swift-format",
+  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.5/Pelicans.zip"
 }

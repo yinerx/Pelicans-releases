@@ -1,6 +1,6 @@
 {
-  "versionCode": 60,
-  "versionName": "0.9.7",
-  "changelog": "- Match the panel to the Playful Clay theme with smaller, tighter icons\n- Hide the scroll indicator in the belly icon list\n- Hide window scrollbars even when macOS always shows them\n- Remove Screen Recording permission and menu bar glyph capture\n- Redesign the Zen Mode icon and use icon-only toolbar toggles\n- Confirm and unfocus profile name editing when pressing Return\n- Show the drag-to-swallow cue in the selected language",
-  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.7/Pelicans.zip"
+  "versionCode": 63,
+  "versionName": "0.9.8",
+  "changelog": "- Auto-hide menu bar icons that appear in already-running apps",
+  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.8/Pelicans.zip"
 }

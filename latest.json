@@ -1,6 +1,6 @@
 {
-  "versionCode": 53,
-  "versionName": "0.9.6",
-  "changelog": "- Rank recently opened apps first in search\n- Add Zen Mode to temporarily hide all app icons\n- Hide uninstalled and not-running apps from the belly and sync launches live\n- Open panel on hover and auto-rehide after Show All Icons\n- Add menu bar profiles with automatic display switching\n- Export redacted diagnostics from Settings\n- Add version labels to ReleaseInfo\n- Redesign the window, panel, and settings with a Playful Clay look\n- Add Restore All, separate Manage Icons and Settings, and refine the window\n- Redesign the panel as a floating Liquid Glass island with a quick-action footer\n- Add Simplified Chinese localization and live language switching",
-  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.6/Pelicans.zip"
+  "versionCode": 60,
+  "versionName": "0.9.7",
+  "changelog": "- Match the panel to the Playful Clay theme with smaller, tighter icons\n- Hide the scroll indicator in the belly icon list\n- Hide window scrollbars even when macOS always shows them\n- Remove Screen Recording permission and menu bar glyph capture\n- Redesign the Zen Mode icon and use icon-only toolbar toggles\n- Confirm and unfocus profile name editing when pressing Return\n- Show the drag-to-swallow cue in the selected language",
+  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.7/Pelicans.zip"
 }

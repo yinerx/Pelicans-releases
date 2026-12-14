@@ -1,6 +1,6 @@
 {
-  "versionCode": 64,
-  "versionName": "0.9.9",
-  "changelog": "- Remove the option to keep apps that aren't running",
-  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.9/Pelicans.zip"
+  "versionCode": 69,
+  "versionName": "0.9.10",
+  "changelog": "- Make the pelican rounder and softer, and let it watch the pointer\n- Turn the pelican's night stage into a moonlit lagoon\n- Show the belly as one calm list, with Restore on hover\n- Add icons to Settings and soften its cards and buttons\n- Add icons to the pelican's menu and count hidden icons on Manage Icons",
+  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.10/Pelicans.zip"
 }

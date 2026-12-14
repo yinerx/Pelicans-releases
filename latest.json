@@ -1,6 +1,6 @@
 {
-  "versionCode": 63,
-  "versionName": "0.9.8",
-  "changelog": "- Auto-hide menu bar icons that appear in already-running apps",
-  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.8/Pelicans.zip"
+  "versionCode": 64,
+  "versionName": "0.9.9",
+  "changelog": "- Remove the option to keep apps that aren't running",
+  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.9/Pelicans.zip"
 }

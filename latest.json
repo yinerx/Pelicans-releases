@@ -1,6 +1,7 @@
 {
-  "versionCode": 69,
-  "versionName": "0.9.10",
-  "changelog": "- Make the pelican rounder and softer, and let it watch the pointer\n- Turn the pelican's night stage into a moonlit lagoon\n- Show the belly as one calm list, with Restore on hover\n- Add icons to Settings and soften its cards and buttons\n- Add icons to the pelican's menu and count hidden icons on Manage Icons",
-  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.10/Pelicans.zip"
+  "versionCode": 72,
+  "versionName": "0.9.11",
+  "changelog": "- Search Chinese icon names by pinyin or initials\n- Fix pinyin search when typing v for ü\n- Download and install updates inside Pelicans",
+  "downloadUrl": "https://github.com/yinerx/Pelicans-releases/releases/download/v0.9.11/Pelicans.zip",
+  "sha256": "a95fd8cb73848909f1f0a5d544de2fa820b4baa6b2fa3e09b9cb13a13ba73e11"
 }
